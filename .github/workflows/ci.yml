@@ -38,11 +38,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+      - name: Ensure Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" "platform-tools"
       - run: ./gradlew lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest
       - name: Run connected tests on attached devices
         run: |
-          if adb devices | grep -q 'device$'; then ./gradlew connectedDebugAndroidTest; fi
+          if "$ANDROID_HOME/platform-tools/adb" devices | grep -q 'device$'; then ./gradlew connectedDebugAndroidTest; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: kult-debug
