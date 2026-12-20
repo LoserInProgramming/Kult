@@ -1,0 +1,33 @@
+categories:
+  theatre: Театр
+  opera: Опера и балет
+  classical: Классическая музыка
+  music: Музыка
+  modern: Современная музыка
+  cinema: Кинотеатры
+  arthouse: Авторское и классическое кино
+  filmclub: Киноклубы
+  exhibition: Музеи и выставки
+  literature: Литературные встречи
+  bookclub: Книжные клубы
+  lecture: Наука, философия и история
+  festival: Фестивали
+  tour: Экскурсии
+  workshop: Мастер-классы
+  sports: Спорт
+  standup: Стендап
+  boardgames: Настольные игры
+  languages: Разговорные клубы
+  city: Городские праздники
+  unusual: Необычные события
+  other: Другое
+tags:
+  discussion: Обсуждение
+  interactive: Интерактив
+  group: Групповое занятие
+  open: Открытая встреча
+  regular: Регулярный клуб
+  screening: Просмотр
+  concert: Концерт
+  show: Выставка
+  excursion: Экскурсия

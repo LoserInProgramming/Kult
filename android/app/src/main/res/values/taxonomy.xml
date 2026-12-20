@@ -1,0 +1,72 @@
+<resources>
+  <string-array name="categories_ids">
+    <item>theatre</item>
+    <item>opera</item>
+    <item>classical</item>
+    <item>music</item>
+    <item>modern</item>
+    <item>cinema</item>
+    <item>arthouse</item>
+    <item>filmclub</item>
+    <item>exhibition</item>
+    <item>literature</item>
+    <item>bookclub</item>
+    <item>lecture</item>
+    <item>festival</item>
+    <item>tour</item>
+    <item>workshop</item>
+    <item>sports</item>
+    <item>standup</item>
+    <item>boardgames</item>
+    <item>languages</item>
+    <item>city</item>
+    <item>unusual</item>
+    <item>other</item>
+  </string-array>
+  <string-array name="categories_labels">
+    <item>Театр</item>
+    <item>Опера и балет</item>
+    <item>Классическая музыка</item>
+    <item>Музыка</item>
+    <item>Современная музыка</item>
+    <item>Кинотеатры</item>
+    <item>Авторское и классическое кино</item>
+    <item>Киноклубы</item>
+    <item>Музеи и выставки</item>
+    <item>Литературные встречи</item>
+    <item>Книжные клубы</item>
+    <item>Наука, философия и история</item>
+    <item>Фестивали</item>
+    <item>Экскурсии</item>
+    <item>Мастер-классы</item>
+    <item>Спорт</item>
+    <item>Стендап</item>
+    <item>Настольные игры</item>
+    <item>Разговорные клубы</item>
+    <item>Городские праздники</item>
+    <item>Необычные события</item>
+    <item>Другое</item>
+  </string-array>
+  <string-array name="tags_ids">
+    <item>discussion</item>
+    <item>interactive</item>
+    <item>group</item>
+    <item>open</item>
+    <item>regular</item>
+    <item>screening</item>
+    <item>concert</item>
+    <item>show</item>
+    <item>excursion</item>
+  </string-array>
+  <string-array name="tags_labels">
+    <item>Обсуждение</item>
+    <item>Интерактив</item>
+    <item>Групповое занятие</item>
+    <item>Открытая встреча</item>
+    <item>Регулярный клуб</item>
+    <item>Просмотр</item>
+    <item>Концерт</item>
+    <item>Выставка</item>
+    <item>Экскурсия</item>
+  </string-array>
+</resources>

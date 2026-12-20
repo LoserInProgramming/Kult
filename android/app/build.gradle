@@ -1,0 +1,75 @@
+plugins {
+    alias(libs.plugins.android)
+    alias(libs.plugins.kotlin)
+    alias(libs.plugins.compose)
+    alias(libs.plugins.ksp)
+}
+def seedDir = providers.gradleProperty('seedDir').orNull
+def screenshots = providers.gradleProperty('shotsDir').orNull
+if (seedDir) {
+    def manifest = new File(seedDir, 'manifest.json')
+    def fileName = new groovy.json.JsonSlurper().parse(manifest).url
+    if (!(fileName ==~ /catalog-[0-9a-f]{64}[.]json/)) {
+        throw new GradleException('Invalid catalog name')
+    }
+    def seedTask = tasks.register('prepareSeed', Sync) {
+        from(seedDir) { include 'manifest.json', fileName }
+        into layout.buildDirectory.dir('generated/kult-seed')
+    }
+    tasks.named('preBuild').configure { dependsOn seedTask }
+}
+android {
+    namespace 'ru.kult'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ru.kult.omsk'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        def catalog = providers.gradleProperty('catalogUrl').getOrElse('https://loserinprogramming.github.io/Kult/manifest.json')
+        buildConfigField 'String', 'CATALOG', groovy.json.JsonOutput.toJson(catalog)
+    }
+    if (seedDir) {
+        sourceSets.debug.assets.srcDir(layout.buildDirectory.dir('generated/kult-seed'))
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+    buildFeatures { compose true; buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+ksp { arg('room.schemaLocation', "$projectDir/schemas") }
+dependencies {
+    implementation platform(libs.bom)
+    implementation libs.activity
+    implementation libs.material
+    implementation libs.icons
+    implementation libs.navigation
+    implementation libs.lifecycle
+    implementation libs.room
+    ksp libs.compiler
+    implementation libs.work
+    implementation libs.prefs
+    implementation libs.coil
+    implementation libs.retrofit
+    implementation libs.okhttp
+    testImplementation libs.junit
+    testImplementation libs.json
+    testImplementation libs.robolectric
+    testImplementation libs.uitest
+    testImplementation libs.runner
+    androidTestImplementation platform(libs.bom)
+    androidTestImplementation libs.runner
+    androidTestImplementation libs.uitest
+}
+
+tasks.withType(Test).configureEach {
+    if (seedDir) {
+        systemProperty 'kult.catalog', seedDir
+        inputs.dir(seedDir)
+    }
+    if (screenshots && seedDir) {
+        systemProperty 'kult.shots', screenshots
+    }
+}

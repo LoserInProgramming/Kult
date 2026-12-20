@@ -1,0 +1,50 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install -r collector/requirements.txt
+      - run: ruff check collector && ruff format --check collector
+      - run: python -m pytest -q
+      - run: |
+          python -m collector --schemas
+          python -m collector.taxonomy
+          git diff --exit-code
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
+      - run: ./gradlew lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest
+      - name: Run connected tests on attached devices
+        run: |
+          if adb devices | grep -q 'device$'; then ./gradlew connectedDebugAndroidTest; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kult-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

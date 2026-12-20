@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "city_id": {
+      "title": "City Id",
+      "type": "string"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "events": {
+      "title": "Events",
+      "type": "integer"
+    },
+    "occurrences": {
+      "title": "Occurrences",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "generated_at",
+    "city_id",
+    "url",
+    "sha256",
+    "events",
+    "occurrences",
+    "schema_version"
+  ],
+  "title": "Manifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

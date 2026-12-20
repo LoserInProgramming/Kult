@@ -1,0 +1,74 @@
+city: {id: omsk, name: Омск, timezone: Asia/Omsk, currency: RUB}
+min_ratio: 0.55
+max_pages: 4
+defaults:
+  city_id: omsk
+  timezone: Asia/Omsk
+  priority: 100
+  enabled: true
+  rate_limit: 2
+  checked_at: '2026-12-20'
+  status: partial
+  access_policy: public_html_facts_only
+  redistribution_reviewed: false
+sources:
+  - source_id: drama
+    name: Омский государственный академический театр драмы
+    homepage: https://omskdrama.ru/
+    feed_url: https://omskdrama.ru/affiche/
+    adapter_type: drama
+    categories: [theatre]
+    limitations: Только открытый месяц, продажа через виджет без прямой ссылки
+  - source_id: omfil
+    name: Омская филармония
+    homepage: https://omfil.ru/
+    feed_url: https://omfil.ru/afisha/
+    adapter_type: omfil
+    categories: [music]
+    limitations: Только начальная выдача, продолжение через JS
+  - source_id: vrubel
+    name: Омский областной музей изобразительных искусств имени М. А. Врубеля
+    homepage: https://vrubel.ru/
+    feed_url: https://vrubel.ru/exhibition/
+    adapter_type: vrubel
+    categories: [exhibition]
+    limitations: Только интервалы с явно указанными годами, без постоянной экспозиции
+  - source_id: ogik
+    name: Омский государственный историко-краеведческий музей
+    homepage: https://sibmuseum.ru/
+    feed_url: https://sibmuseum.ru/exhibitions/
+    adapter_type: ogik
+    categories: [exhibition]
+    limitations: Только интервалы с явно указанным окончанием, без бессрочных выставок
+  - source_id: kultura55
+    name: Омский портал «Культура»
+    homepage: https://kultura55.ru/
+    feed_url: https://kultura55.ru/afisha
+    adapter_type: pending
+    enabled: false
+    categories: [other]
+    priority: 40
+    status: pending
+    rate_limit: 10
+    access_policy: pending
+    limitations: Год сеанса не указан, нужно отличать Омск от области
+  - source_id: pushkin
+    name: Омская государственная областная научная библиотека имени А. С. Пушкина
+    homepage: https://omsklib.ru/
+    feed_url: null
+    adapter_type: pending
+    enabled: false
+    categories: [literature]
+    status: pending
+    access_policy: pending
+    limitations: В robots есть отдельное ограничение для GPTBot, содержимое не загружалось
+rules:
+  classical: 'оркестр|органн|фортепиан|симфони|соната|бах\b|моцарт'
+  opera: 'балет|опера\b'
+  lecture: 'лекци[яию]'
+  workshop: 'мастер-класс'
+  tour: 'экскурси'
+  festival: 'фестивал'
+  filmclub: 'киноклуб'
+  bookclub: 'книжный клуб'
+overrides: {}

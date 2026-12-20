@@ -1,0 +1,27 @@
+[versions]
+kotlin = "2.1.21"
+room = "2.7.2"
+[plugins]
+android = { id = "com.android.application", version = "8.11.1" }
+kotlin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version = "2.1.21-2.0.1" }
+[libraries]
+activity = "androidx.activity:activity-compose:1.10.1"
+bom = "androidx.compose:compose-bom:2025.05.01"
+material = { module = "androidx.compose.material3:material3" }
+icons = { module = "androidx.compose.material:material-icons-core" }
+navigation = "androidx.navigation:navigation-compose:2.9.0"
+lifecycle = "androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1"
+room = { module = "androidx.room:room-runtime", version.ref = "room" }
+compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+work = "androidx.work:work-runtime-ktx:2.10.2"
+prefs = "androidx.datastore:datastore-preferences:1.1.7"
+coil = "io.coil-kt:coil-compose:2.7.0"
+retrofit = "com.squareup.retrofit2:retrofit:2.11.0"
+okhttp = "com.squareup.okhttp3:okhttp:4.12.0"
+junit = "junit:junit:4.13.2"
+json = "org.json:json:20250517"
+runner = "androidx.test:runner:1.6.2"
+uitest = { module = "androidx.compose.ui:ui-test-junit4" }
+robolectric = "org.robolectric:robolectric:4.15.1"
